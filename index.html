@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Event Log — Triage Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L3 7v6c0 5.25 3.84 9.74 9 11 5.16-1.26 9-5.75 9-11V7l-9-5z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">EventLog Triage</h1>
+          <p class="brand-subtitle">Offline Windows Error &amp; Warning Analyzer</p>
+        </div>
+      </div>
+      <div id="hostMeta" class="host-meta hidden">
+        <span id="computerBadge" class="meta-pill"></span>
+        <span id="osBadge" class="meta-pill meta-pill-muted"></span>
+        <span id="windowBadge" class="meta-pill meta-pill-muted"></span>
+        <span id="generatedBadge" class="meta-pill meta-pill-muted"></span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <input type="file" id="jsonFileInput" accept=".json,application/json" hidden>
+      <button type="button" id="loadJsonBtn" class="btn btn-secondary" title="Load an eventlog_report.json snapshot">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Load JSON
+      </button>
+      <button type="button" id="themeToggle" class="btn btn-icon-only" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+        <svg id="themeIconSun" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg id="themeIconMoon" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="errorBanner" class="error-banner hidden" role="alert">
+    <span id="errorBannerText"></span>
+    <button type="button" id="dismissErrorBtn" class="btn-close-small" aria-label="Dismiss error">&times;</button>
+  </div>
+
+  <section id="emptyState" class="empty-state">
+    <div class="empty-card">
+      <div class="empty-icon-wrap">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+      </div>
+      <h2>No Event Log Snapshot Loaded</h2>
+      <p class="empty-desc">
+        Generate an offline triage snapshot using the read-only Python collector, then reload this page or drop your JSON file below.
+      </p>
+      <div class="code-snippet">
+        <code>python collect_events.py</code>
+      </div>
+      <div id="dropZoneEmpty" class="drop-zone" tabindex="0">
+        <p class="drop-zone-title">Drag &amp; drop <code>eventlog_report.json</code> here</p>
+        <p class="drop-zone-sub">Works 100% offline in your browser — nothing leaves your computer.</p>
+        <button type="button" id="emptyUploadBtn" class="btn btn-primary">Choose JSON File</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="dashboard" class="dashboard hidden">
+    <!-- Hero Section -->
+    <section class="hero-grid" aria-label="System Health Overview">
+      <article class="card health-card">
+        <div class="health-ring-wrap">
+          <svg class="health-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="health-ring-bg" cx="60" cy="60" r="50" />
+            <circle id="healthRingFill" class="health-ring-fill" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="health-ring-center">
+            <span id="healthScoreValue" class="health-score-num">--</span>
+            <span class="health-score-max">/100</span>
+          </div>
+        </div>
+        <div class="health-info">
+          <span class="eyebrow">Overall Health</span>
+          <h2 id="healthStatusLabel" class="health-status">--</h2>
+          <p id="healthSummaryText" class="health-summary-text"></p>
+          <div id="logsScannedBadges" class="logs-badges"></div>
+        </div>
+      </article>
+
+      <div class="kpi-column">
+        <button type="button" id="kpiCriticalHigh" class="card kpi-card kpi-critical">
+          <div class="kpi-top">
+            <span class="kpi-label">Critical &amp; High Priority</span>
+            <span class="kpi-dot dot-critical"></span>
+          </div>
+          <div class="kpi-value" id="kpiCriticalHighVal">0</div>
+          <div class="kpi-sub" id="kpiCriticalHighSub">Actionable errors needing attention</div>
+        </button>
+
+        <button type="button" id="kpiWarnings" class="card kpi-card kpi-warning">
+          <div class="kpi-top">
+            <span class="kpi-label">Warnings &amp; Minor Issues</span>
+            <span class="kpi-dot dot-medium"></span>
+          </div>
+          <div class="kpi-value" id="kpiWarningsVal">0</div>
+          <div class="kpi-sub" id="kpiWarningsSub">Lower-severity items to keep an eye on</div>
+        </button>
+
+        <button type="button" id="kpiNoise" class="card kpi-card kpi-noise">
+          <div class="kpi-top">
+            <span class="kpi-label">Noise Filtered Out</span>
+            <span class="kpi-dot dot-noise"></span>
+          </div>
+          <div class="kpi-value" id="kpiNoiseVal">0</div>
+          <div class="kpi-sub" id="kpiNoiseSub">0% of raw events suppressed</div>
+        </button>
+      </div>
+
+      <article class="card timeline-card">
+        <div class="timeline-header">
+          <div>
+            <span class="eyebrow" id="timelineEyebrow">30-Day Activity</span>
+            <h3 class="card-title">Daily Signal vs. Noise</h3>
+          </div>
+          <label class="toggle-noise-label">
+            <input type="checkbox" id="toggleIncludeNoise">
+            <span>Include noise</span>
+          </label>
+        </div>
+        <div class="timeline-chart-wrap">
+          <div id="timelineChart" class="timeline-chart"></div>
+          <div id="timelineTooltip" class="chart-tooltip hidden"></div>
+        </div>
+        <div class="timeline-legend">
+          <span class="legend-item"><i class="legend-swatch swatch-critical"></i>Critical</span>
+          <span class="legend-item"><i class="legend-swatch swatch-error"></i>Error</span>
+          <span class="legend-item"><i class="legend-swatch swatch-warning"></i>Warning</span>
+          <span id="legendNoiseItem" class="legend-item legend-muted"><i class="legend-swatch swatch-noise"></i>Suppressed Noise</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <section class="category-bar-wrap" aria-label="Categories">
+      <div id="categoryBar" class="category-bar"></div>
+    </section>
+
+    <!-- Triage Controls -->
+    <section class="controls-bar card" aria-label="Filters and Sorting">
+      <div class="tabs-group" role="tablist">
+        <button type="button" id="tabActionable" class="tab-btn active" role="tab" aria-selected="true">
+          Actionable Issues <span id="tabActionableCount" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tabNoise" class="tab-btn" role="tab" aria-selected="false">
+          Suppressed Noise <span id="tabNoiseCount" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tabAcknowledged" class="tab-btn" role="tab" aria-selected="false">
+          Acknowledged <span id="tabAcknowledgedCount" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <div class="filters-row">
+        <div id="severityPills" class="pill-group" aria-label="Severity filter">
+          <button type="button" class="filter-pill active" data-severity="all">All</button>
+          <button type="button" class="filter-pill" data-severity="critical">Critical</button>
+          <button type="button" class="filter-pill" data-severity="high">High</button>
+          <button type="button" class="filter-pill" data-severity="medium">Medium</button>
+          <button type="button" class="filter-pill" data-severity="low">Low</button>
+        </div>
+
+        <div id="timeframePills" class="pill-group" aria-label="Timeframe filter">
+          <button type="button" class="filter-pill active" data-timeframe="all">Any Time</button>
+          <button type="button" class="filter-pill" data-timeframe="15m">15m</button>
+          <button type="button" class="filter-pill" data-timeframe="1h">1h</button>
+          <button type="button" class="filter-pill" data-timeframe="24h">24h</button>
+          <button type="button" class="filter-pill" data-timeframe="7d">7d</button>
+          <button type="button" class="filter-pill" data-timeframe="custom">Custom Range</button>
+        </div>
+
+        <div class="search-sort-group">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search provider, ID, target, message...">
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort issues">
+            <option value="priority">Sort: Priority</option>
+            <option value="recent">Sort: Most Recent</option>
+            <option value="frequent">Sort: Most Frequent</option>
+          </select>
+
+          <button type="button" id="clearFiltersBtn" class="btn btn-ghost hidden">Reset</button>
+        </div>
+      </div>
+
+      <div id="customTimeframePanel" class="timeframe-panel hidden" aria-label="Custom date and minute range">
+        <div class="tf-inputs">
+          <label class="tf-field">
+            <span>From</span>
+            <input type="datetime-local" id="tfStartInput" class="tf-input" step="60">
+          </label>
+          <label class="tf-field">
+            <span>To</span>
+            <input type="datetime-local" id="tfEndInput" class="tf-input" step="60">
+          </label>
+        </div>
+        <div id="tfDurationBtns" class="tf-durations" aria-label="Quick duration helpers">
+          <button type="button" class="btn btn-secondary btn-sm" data-minutes="5">+5m</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-minutes="15">+15m</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-minutes="30">+30m</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-minutes="60">+1h</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-minutes="day">Full Day</button>
+          <button type="button" id="tfClearBtn" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+        <span id="tfRangeHint" class="tf-hint"></span>
+      </div>
+    </section>
+
+    <!-- Results Status -->
+    <div id="resultsSummary" class="results-summary"></div>
+
+    <!-- Issue List -->
+    <section id="issueList" class="issue-list" aria-label="Prioritized Event Issues"></section>
+
+    <div id="noMatchesState" class="card no-matches hidden">
+      <h3>No issues match your current filters</h3>
+      <p>Try clearing the search query or switching severity/recency filters.</p>
+      <button type="button" id="noMatchesResetBtn" class="btn btn-secondary">Clear All Filters</button>
+    </div>
+  </main>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="detailDrawer" class="detail-drawer hidden" aria-label="Issue Details" aria-modal="true" role="dialog">
+    <div class="drawer-header">
+      <div class="drawer-header-badges">
+        <span id="drawerSeverityBadge" class="severity-badge"></span>
+        <span id="drawerScoreBadge" class="score-badge"></span>
+        <span id="drawerCategoryBadge" class="chip"></span>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" id="drawerAckBtn" class="btn btn-secondary btn-sm"></button>
+        <button type="button" id="closeDrawerBtn" class="btn btn-icon-only" aria-label="Close drawer">&times;</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <h2 id="drawerTitle" class="drawer-title"></h2>
+      <div id="drawerSubMeta" class="drawer-submeta"></div>
+
+      <p id="drawerSummary" class="drawer-summary"></p>
+
+      <div id="drawerGuidanceBox" class="callout callout-info hidden">
+        <h4 id="drawerGuidanceHeading">What to Check (Read-Only Triage)</h4>
+        <ul id="drawerGuidanceList" class="guidance-list"></ul>
+      </div>
+
+      <div id="drawerNoiseBox" class="callout callout-noise hidden">
+        <h4>Why This Was Filtered as Noise</h4>
+        <p id="drawerNoiseReason"></p>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Priority Score Breakdown</h4>
+        <div id="drawerReasons" class="reasons-list"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Occurrence Metrics</h4>
+        <div id="drawerStatsGrid" class="drawer-stats-grid"></div>
+        <div id="drawerSparkChart" class="drawer-spark-chart"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-row">
+          <h4>Latest Raw Event Message</h4>
+          <button type="button" id="copyDiagnosticBtn" class="btn btn-secondary btn-sm">Copy Diagnostic Summary</button>
+        </div>
+        <pre id="drawerSampleMessage" class="raw-message"></pre>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Recent Occurrences <span id="drawerOccCount" class="muted-count"></span></h4>
+        <div id="drawerOccurrences" class="occurrences-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Global Drag Overlay -->
+  <div id="dragOverlay" class="drag-overlay hidden">
+    <div class="drag-overlay-box">
+      <p>Drop <code>eventlog_report.json</code> to load snapshot</p>
+    </div>
+  </div>
+
+  <script src="eventlog_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

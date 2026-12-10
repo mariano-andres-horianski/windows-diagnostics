@@ -1,0 +1,20 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Generated local Windows Event Log snapshots (contain host-specific data)
+eventlog_report.json
+eventlog_data.js
+*_report.json
+*_data.js
+
+# OS / Editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
