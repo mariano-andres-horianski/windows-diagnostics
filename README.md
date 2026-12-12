@@ -1,8 +1,11 @@
 # Windows Event Log — Offline Health & Triage Dashboard
 
+[![CI](https://github.com/mariano-andres-horianski/windows-diagnostics/actions/workflows/ci.yml/badge.svg)](https://github.com/mariano-andres-horianski/windows-diagnostics/actions/workflows/ci.yml)
+
 A lightweight, **read-only**, zero-dependency toolkit that scans your Windows Event Logs (`System`, `Application`, `Setup`) with Python, filters out well-known benign Windows chatter, prioritizes the errors and warnings that actually matter, and displays them in a standalone offline webpage (`index.html`).
 
 > **Note:** This tool is strictly read-only. It never modifies Windows services, registry entries, or system settings.
+> **Development context:** Built using an AI-assisted agentic workflow to solve a real day-to-day Windows diagnostics problem—turning noisy Event Viewer logs into compact, high-signal visual and CLI context.
 
 ---
 
@@ -19,6 +22,12 @@ A lightweight, **read-only**, zero-dependency toolkit that scans your Windows Ev
 2. **Open the dashboard**:
    Double-click `index.html` in File Explorer (or open it in any modern browser).
    You can also click **Load JSON** or drag-and-drop any saved `.json` report onto the page to inspect snapshots from different days or machines.
+
+3. **Try without Windows (macOS / Linux / Sample Preview)**:
+   A sanitized synthetic snapshot is included in [`examples/sample_report.json`](./examples/sample_report.json). Serve the folder locally (e.g., `python -m http.server 8080`) or load `examples/sample_report.json` via **Load JSON**, or test the CLI offline:
+   ```bash
+   python collect_events.py --from-report examples/sample_report.json --stdout --format markdown
+   ```
 
 ---
 
@@ -57,14 +66,44 @@ python collect_events.py [--days 30] [--logs System Application Setup]
 - `rules.py` — Curated noise rules, issue guidance, target extractors, and category classifiers (easy to customize).
 - `index.html`, `styles.css`, `app.js` — 100% offline vanilla HTML/CSS/JS dashboard (dark/light theme, SVG charts, slide-over detail drawer, local `Acknowledge` state).
 - `agent_tools.py` & `AGENTS.md` — Agent-oriented filtering, causal timeline, snapshot diffing, redaction, and CLI recipes.
+- `sysinternals.py` — Optional read-only Microsoft Sysinternals (`autorunsc`, `sigcheck`, Sysmon log detection) enrichment and automated HTTPS downloader.
 
 ---
 
 ## Agent & Automation CLI
 
-For coding agents or scripts that want compact, read-only diagnostics without overwriting the dashboard snapshot, pass `--stdout` (defaults to `compact-json` and skips disk writes unless `--output` is set). See [AGENTS.md](file:///f:/Mariano/Proyecto%20eventlog/AGENTS.md) for full recipes.
+For coding agents or scripts that want compact, read-only diagnostics without overwriting the dashboard snapshot, pass `--stdout` (defaults to `compact-json` and skips disk writes unless `--output` is set). See [AGENTS.md](./AGENTS.md) for full recipes.
 
 - **Query by timeframe / severity / provider:** `--last-minutes 30`, `--since`, `--until`, `--min-severity high`, `--provider`, `--event-id`, `--category`, `--top 10`, `--from-report`
 - **Causal cross-log timeline:** `--around "2026-12-09 18:33:15" --window-minutes 3`
 - **Before/after comparison:** `--diff previous_report.json`
 - **Formats, privacy & gating:** `--format compact-json|markdown|full-json`, `--no-write`, `--redact`, `--fail-on critical|high|medium|low`
+
+---
+
+## Optional Sysinternals Diagnostics (Tier 2)
+
+You can optionally enrich failing services, drivers, and crashing `.exe` events with read-only Microsoft Sysinternals checks (`autorunsc` to spot missing/orphaned binaries and `sigcheck` to verify signatures and versions), plus auto-read `Microsoft-Windows-Sysmon/Operational` if Sysmon is installed.
+
+1. **Automated download (recommended):**
+   ```powershell
+   python collect_events.py --download-sysinternals
+   ```
+   Downloads official `Autoruns.zip` and `Sigcheck.zip` over HTTPS from `download.sysinternals.com`, verifies Microsoft Authenticode signatures, and extracts `autorunsc64.exe` / `sigcheck64.exe` into gitignored `tools/sysinternals/`.
+2. **Manual / `winget` alternative:**
+   Install via `winget install Microsoft.Sysinternals.Autoruns Microsoft.Sysinternals.Sigcheck`, or drop `autorunsc64.exe` and `sigcheck64.exe` into `tools/sysinternals/` (or any folder on `PATH`, or pass `--sysinternals-dir`).
+3. **Run an enriched scan:**
+   ```powershell
+   python collect_events.py --sysinternals
+   ```
+   > **Note:** Unattended Sysinternals CLI runs pass `-accepteula`, which writes Microsoft's standard EULA-accepted flag under `HKCU\Software\Sysinternals` on first execution. If Sysinternals binaries are absent, `--sysinternals` still completes normally and notes the missing tools in `meta.sysinternals`.
+
+---
+
+## Automated Tests & CI
+
+Pure-Python `unittest` coverage (zero external packages required) validates noise suppression rules, target extraction, priority scoring, time-window filtering, causal timelines, snapshot diffing, PII redaction, and CLI `--fail-on` exit codes on Linux and Windows:
+
+```bash
+python -m unittest discover -s tests -v
+```

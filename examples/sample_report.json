@@ -1,0 +1,764 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-12T08:05:40.772172-03:00",
+    "computer_name": "DEMO-WORKSTATION",
+    "os_version": "Windows 11 Pro (Sample Snapshot)",
+    "window_days": 30,
+    "max_per_log": 5000,
+    "logs_scanned": [
+      {
+        "name": "System",
+        "status": "ok",
+        "raw_count": 7,
+        "truncated": false,
+        "error_message": null
+      },
+      {
+        "name": "Application",
+        "status": "ok",
+        "raw_count": 2,
+        "truncated": false,
+        "error_message": null
+      },
+      {
+        "name": "Setup",
+        "status": "empty",
+        "raw_count": 0,
+        "truncated": false,
+        "error_message": null
+      }
+    ],
+    "system_context": {
+      "uptime_hours": 14.5,
+      "note": "Synthetic sample dataset for offline/non-Windows preview"
+    },
+    "is_admin": false
+  },
+  "stats": {
+    "health_score": 40,
+    "health_status": "Action Recommended",
+    "total_raw_events": 9,
+    "actionable_raw_events": 6,
+    "suppressed_noise_events": 3,
+    "noise_reduction_pct": 33.3,
+    "issue_counts": {
+      "critical": 2,
+      "high": 2,
+      "medium": 0,
+      "low": 0,
+      "total_actionable": 4,
+      "total_noise_groups": 2
+    },
+    "daily_timeline": [
+      {
+        "date": "2026-11-13",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-14",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-15",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-16",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-17",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-18",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-19",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-20",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-21",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-22",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-23",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-24",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-25",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-26",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-27",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-28",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-29",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-11-30",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-01",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-02",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-03",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-04",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-05",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-06",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-07",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-08",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-09",
+        "critical": 0,
+        "error": 1,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-10",
+        "critical": 1,
+        "error": 4,
+        "warning": 0,
+        "noise": 3
+      },
+      {
+        "date": "2026-12-11",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      },
+      {
+        "date": "2026-12-12",
+        "critical": 0,
+        "error": 0,
+        "warning": 0,
+        "noise": 0
+      }
+    ],
+    "category_breakdown": [
+      {
+        "category": "Hardware & Storage",
+        "issue_count": 1,
+        "raw_events": 2,
+        "max_severity": "critical"
+      },
+      {
+        "category": "System Stability & Crashes",
+        "issue_count": 1,
+        "raw_events": 1,
+        "max_severity": "critical"
+      },
+      {
+        "category": "Applications",
+        "issue_count": 1,
+        "raw_events": 2,
+        "max_severity": "high"
+      },
+      {
+        "category": "Services & Startup",
+        "issue_count": 1,
+        "raw_events": 1,
+        "max_severity": "high"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "6596a44b8c81",
+      "title": "Unexpected system shutdown or power loss",
+      "category": "System Stability & Crashes",
+      "severity": "critical",
+      "priority_score": 97,
+      "priority_reasons": [
+        "Base Critical (+55)",
+        "Known impact rule (+36)",
+        "Seen in last 7d (+6)"
+      ],
+      "windows_level": 1,
+      "windows_level_label": "Critical",
+      "log_name": "System",
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "event_id": 41,
+      "target": null,
+      "count": 1,
+      "count_24h": 0,
+      "count_7d": 1,
+      "distinct_days": 1,
+      "first_seen": "2026-12-10T10:48:00-03:00",
+      "last_seen": "2026-12-10T10:48:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "summary": "Windows rebooted without a clean shutdown (BSOD, hard reset, freeze, or power loss).",
+      "what_to_check": [
+        "Check BugcheckCode in event details (0 indicates sudden power loss or hard reset; non-zero indicates a BSOD).",
+        "Look for BugCheck / WHEA / Display errors right before this timestamp.",
+        "Verify PSU cabling, wall power stability, and system thermals."
+      ],
+      "is_noise": false,
+      "noise_reason": null,
+      "sample_message": "The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly.",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T10:48:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796910480
+      ]
+    },
+    {
+      "id": "49e8f2d282dd",
+      "title": "Disk bad block detected on \\\\Device\\\\Harddisk0\\\\DR0",
+      "category": "Hardware & Storage",
+      "severity": "critical",
+      "priority_score": 83,
+      "priority_reasons": [
+        "Base Error (+35)",
+        "Known impact rule (+38)",
+        "Seen in last 7d (+6)",
+        "Repeated: 2x (+4)"
+      ],
+      "windows_level": 2,
+      "windows_level_label": "Error",
+      "log_name": "System",
+      "provider": "disk",
+      "event_id": 7,
+      "target": "\\\\Device\\\\Harddisk0\\\\DR0",
+      "count": 2,
+      "count_24h": 0,
+      "count_7d": 2,
+      "distinct_days": 2,
+      "first_seen": "2026-12-09T11:00:00-03:00",
+      "last_seen": "2026-12-10T09:00:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "summary": "Windows detected an unreadable/bad physical sector on a storage drive.",
+      "what_to_check": [
+        "Back up important data from the affected drive immediately.",
+        "Inspect SMART health and reallocated sector counts with CrystalDiskInfo or vendor SSD tools.",
+        "Run a read-only filesystem check (chkdsk without /f) to confirm if corruption exists."
+      ],
+      "is_noise": false,
+      "noise_reason": null,
+      "sample_message": "The device, \\\\Device\\\\Harddisk0\\\\DR0, has a bad block.",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T09:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The device, \\\\Device\\\\Harddisk0\\\\DR0, has a bad block."
+        },
+        {
+          "timestamp": "2026-12-09T11:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The device, \\\\Device\\\\Harddisk0\\\\DR0, has a bad block."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796904000,
+        1796824800
+      ]
+    },
+    {
+      "id": "9a4dd6652a81",
+      "title": "Application crashed: demo_worker.exe",
+      "category": "Applications",
+      "severity": "high",
+      "priority_score": 63,
+      "priority_reasons": [
+        "Base Error (+35)",
+        "Known impact rule (+18)",
+        "Seen in last 7d (+6)",
+        "Repeated: 2x (+4)"
+      ],
+      "windows_level": 2,
+      "windows_level_label": "Error",
+      "log_name": "Application",
+      "provider": "Application Error",
+      "event_id": 1000,
+      "target": "demo_worker.exe",
+      "count": 2,
+      "count_24h": 0,
+      "count_7d": 2,
+      "distinct_days": 1,
+      "first_seen": "2026-12-10T03:00:00-03:00",
+      "last_seen": "2026-12-10T13:55:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "summary": "A user-mode program crashed due to an unhandled exception in the app or a loaded DLL.",
+      "what_to_check": [
+        "Check the faulting module (e.g., ntdll.dll or a plugin DLL) and exception code in the message.",
+        "Update or repair the crashing application if it affects your daily workflow."
+      ],
+      "is_noise": false,
+      "noise_reason": null,
+      "sample_message": "Faulting application name: demo_worker.exe, version: 2.4.1.0, faulting module name: ucrtbase.dll, exception code: 0xc0000005.",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T13:55:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "Faulting application name: demo_worker.exe, version: 2.4.1.0, faulting module name: ucrtbase.dll, exception code: 0xc0000005."
+        },
+        {
+          "timestamp": "2026-12-10T03:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "Faulting application name: demo_worker.exe, version: 2.4.1.0, faulting module name: ucrtbase.dll, exception code: 0xc0000005."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796921700,
+        1796882400
+      ]
+    },
+    {
+      "id": "0036f5214160",
+      "title": "Service crashed unexpectedly: Print Spooler",
+      "category": "Services & Startup",
+      "severity": "high",
+      "priority_score": 61,
+      "priority_reasons": [
+        "Base Error (+35)",
+        "Known impact rule (+20)",
+        "Seen in last 7d (+6)"
+      ],
+      "windows_level": 2,
+      "windows_level_label": "Error",
+      "log_name": "System",
+      "provider": "Service Control Manager",
+      "event_id": 7031,
+      "target": "Print Spooler",
+      "count": 1,
+      "count_24h": 0,
+      "count_7d": 1,
+      "distinct_days": 1,
+      "first_seen": "2026-12-10T13:30:00-03:00",
+      "last_seen": "2026-12-10T13:30:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "summary": "A service crashed and triggered Windows recovery action.",
+      "what_to_check": [
+        "Check Application Error 1000 events at the same timestamp for the crashing process.",
+        "Update or repair the software that owns this service."
+      ],
+      "is_noise": false,
+      "noise_reason": null,
+      "sample_message": "The Print Spooler service terminated unexpectedly. It has done this 1 time(s).",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T13:30:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The Print Spooler service terminated unexpectedly. It has done this 1 time(s)."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796920200
+      ]
+    }
+  ],
+  "noise_issues": [
+    {
+      "id": "c116a9654c62",
+      "title": "Microsoft-Windows-DistributedCOM \u2014 Event 10016",
+      "category": "Network & Virtualization",
+      "severity": "low",
+      "priority_score": 15,
+      "priority_reasons": [
+        "Base Warning (+18)",
+        "Seen in last 7d (+6)",
+        "Repeated: 2x (+4)"
+      ],
+      "windows_level": 3,
+      "windows_level_label": "Warning",
+      "log_name": "System",
+      "provider": "Microsoft-Windows-DistributedCOM",
+      "event_id": 10016,
+      "target": null,
+      "count": 2,
+      "count_24h": 0,
+      "count_7d": 2,
+      "distinct_days": 1,
+      "first_seen": "2026-12-10T10:00:00-03:00",
+      "last_seen": "2026-12-10T13:00:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "summary": "The application-specific permission settings do not grant Local Activation permission for the COM Server application.",
+      "what_to_check": [],
+      "is_noise": true,
+      "noise_reason": "Microsoft documents DCOM Event 10016 as 'by design' in Windows 10/11. Components attempt activation with default permissions before falling back safely.",
+      "sample_message": "The application-specific permission settings do not grant Local Activation permission for the COM Server application.",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T13:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The application-specific permission settings do not grant Local Activation permission for the COM Server application."
+        },
+        {
+          "timestamp": "2026-12-10T10:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "The application-specific permission settings do not grant Local Activation permission for the COM Server application."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796918400,
+        1796907600
+      ]
+    },
+    {
+      "id": "dfa0ae194552",
+      "title": "Microsoft-Windows-DNS-Client \u2014 Event 1014",
+      "category": "Network & Virtualization",
+      "severity": "low",
+      "priority_score": 15,
+      "priority_reasons": [
+        "Base Warning (+18)",
+        "Seen in last 7d (+6)"
+      ],
+      "windows_level": 3,
+      "windows_level_label": "Warning",
+      "log_name": "System",
+      "provider": "Microsoft-Windows-DNS-Client",
+      "event_id": 1014,
+      "target": null,
+      "count": 1,
+      "count_24h": 0,
+      "count_7d": 1,
+      "distinct_days": 1,
+      "first_seen": "2026-12-10T12:00:00-03:00",
+      "last_seen": "2026-12-10T12:00:00-03:00",
+      "daily_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "summary": "Name resolution for the name api.example.invalid timed out after none of the configured DNS servers responded.",
+      "what_to_check": [],
+      "is_noise": true,
+      "noise_reason": "Occasional transient DNS resolution timeout (common during sleep/wake, VPN toggles, or brief Wi-Fi transitions). Escalates if volume spikes.",
+      "sample_message": "Name resolution for the name api.example.invalid timed out after none of the configured DNS servers responded.",
+      "recent_occurrences": [
+        {
+          "timestamp": "2026-12-10T12:00:00-03:00",
+          "record_id": null,
+          "process_id": null,
+          "message": "Name resolution for the name api.example.invalid timed out after none of the configured DNS servers responded."
+        }
+      ],
+      "occurrence_timestamps": [
+        1796914800
+      ]
+    }
+  ]
+}

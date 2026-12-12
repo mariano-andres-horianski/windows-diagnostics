@@ -11,6 +11,11 @@ eventlog_report.json
 eventlog_data.js
 *_report.json
 *_data.js
+!examples/sample_report.json
+
+# Optional Microsoft Sysinternals binaries (do not redistribute in Git)
+tools/sysinternals/
+tools/*.zip
 
 # OS / Editor
 Thumbs.db

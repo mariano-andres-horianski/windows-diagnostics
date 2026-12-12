@@ -303,15 +303,17 @@
       return;
     }
     if (window.location.protocol !== "file:") {
-      try {
-        const resp = await fetch("./eventlog_report.json", { cache: "no-store" });
-        if (resp.ok) {
-          const parsed = await resp.json();
-          loadReport(parsed);
-          return;
+      for (const candidate of ["./eventlog_report.json", "./examples/sample_report.json"]) {
+        try {
+          const resp = await fetch(candidate, { cache: "no-store" });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            loadReport(parsed);
+            return;
+          }
+        } catch (_) {
+          // Try next candidate
         }
-      } catch (_) {
-        // Fall through to empty state
       }
     }
     el.emptyState.classList.remove("hidden");
