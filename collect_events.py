@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import agent_tools
 import rules
+import sysinternals
 
 LEVEL_LABELS = {
     1: "Critical",
@@ -843,6 +844,22 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         default=None,
         help="Exit with code 2 if matching actionable issues at/above this severity are found.",
     )
+    parser.add_argument(
+        "--sysinternals",
+        action="store_true",
+        help="Enrich actionable issues with read-only Sysinternals checks (autorunsc, sigcheck) and detect Sysmon log.",
+    )
+    parser.add_argument(
+        "--sysinternals-dir",
+        type=Path,
+        default=None,
+        help="Custom folder containing autorunsc64.exe / sigcheck64.exe (default: tools/sysinternals).",
+    )
+    parser.add_argument(
+        "--download-sysinternals",
+        action="store_true",
+        help="Download official Autoruns & Sigcheck from download.sysinternals.com, verify Microsoft signatures, and extract to tools/sysinternals/.",
+    )
     return parser.parse_args(argv)
 
 
@@ -929,6 +946,27 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.around and args.diff:
         return _emit_error("--around cannot be combined with --diff.", as_json_err)
 
+    if args.download_sysinternals:
+        if platform.system().lower() != "windows":
+            return _emit_error("--download-sysinternals requires Windows for Authenticode verification.", as_json_err)
+        if not args.stdout:
+            print("Downloading official Sysinternals tools (Autoruns, Sigcheck) from download.sysinternals.com...")
+        dl_res = sysinternals.download_sysinternals(dest_dir=args.sysinternals_dir)
+        if not args.sysinternals:
+            if args.stdout:
+                print(json.dumps(dl_res, indent=2, ensure_ascii=False))
+            else:
+                print(f"Destination : {dl_res['destination']}")
+                for fpath in dl_res["downloaded_files"]:
+                    print(f"  - Extracted: {fpath}")
+                for exe_name, subj in dl_res["verified_executables"].items():
+                    print(f"  - Verified : {exe_name} ({subj})")
+                for err in dl_res["errors"]:
+                    print(f"  - Error    : {err}", file=sys.stderr)
+            return 0 if dl_res["success"] else 1
+        if not dl_res["success"]:
+            return _emit_error("; ".join(dl_res["errors"]) or "Sysinternals download failed.", as_json_err)
+
     now_utc = datetime.now(timezone.utc)
     start_utc: Optional[datetime] = None
     end_utc: Optional[datetime] = None
@@ -957,6 +995,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     logs = list(dict.fromkeys(args.logs))
     if args.include_security and "Security" not in logs:
         logs.append("Security")
+
+    sysmon_status: Optional[Dict[str, Any]] = None
+    if args.sysinternals and args.from_report is None:
+        sysmon_status = sysinternals.detect_sysmon_log()
+        if sysmon_status.get("detected") and sysmon_status.get("enabled"):
+            sysmon_log_name = "Microsoft-Windows-Sysmon/Operational"
+            if sysmon_log_name not in logs:
+                logs.append(sysmon_log_name)
 
     if args.from_report is None and platform.system().lower() != "windows":
         return _emit_error("Live scanning requires Windows (or pass --from-report).", as_json_err)
@@ -1008,6 +1054,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             baseline_report = _load_json_report(args.diff)
             if report is None:
                 report = build_report(raw_log_results or [], args.days, args.max_per_log)
+            if args.sysinternals:
+                sysinternals.enrich_report_with_sysinternals(
+                    report, custom_dir=args.sysinternals_dir, sysmon_status=sysmon_status
+                )
             payload = agent_tools.build_report_diff(
                 baseline_report,
                 report,
@@ -1017,6 +1067,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         else:
             if report is None:
                 report = build_report(raw_log_results or [], args.days, args.max_per_log)
+            if args.sysinternals:
+                sysinternals.enrich_report_with_sysinternals(
+                    report, custom_dir=args.sysinternals_dir, sysmon_status=sysmon_status
+                )
 
             has_query_filters = any(
                 [
@@ -1138,6 +1192,17 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(
                     f"  - {log_info['name']}: {log_info['status']} ({log_info['raw_count']} events){extra}"
                 )
+            sysint_meta = (payload.get("meta") or {}).get("sysinternals")
+            if isinstance(sysint_meta, dict):
+                ar = sysint_meta.get("autorunsc") or {}
+                sc = sysint_meta.get("sigcheck") or {}
+                print(
+                    f"Sysinternals   : autorunsc={'ok' if ar.get('found') else 'missing'} "
+                    f"| sigcheck={'ok' if sc.get('found') else 'missing'} "
+                    f"| enriched={sysint_meta.get('enriched_issue_count', 0)} issue(s)"
+                )
+                if sysint_meta.get("hint"):
+                    print(f"  - Hint: {sysint_meta['hint']}")
 
         if json_path:
             print(f"\nJSON report    : {json_path}")

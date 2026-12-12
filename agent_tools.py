@@ -252,6 +252,8 @@ def _slim_issue(item: Dict[str, Any], msg_limit: int = 500) -> Dict[str, Any]:
     if item.get("is_noise"):
         slim["is_noise"] = True
         slim["noise_reason"] = item.get("noise_reason")
+    if item.get("sysinternals"):
+        slim["sysinternals"] = item["sysinternals"]
     return slim
 
 
@@ -284,6 +286,7 @@ def build_compact_report(
             "os_version": meta.get("os_version"),
             "generated_at": meta.get("generated_at"),
             "system_context": meta.get("system_context"),
+            "sysinternals": meta.get("sysinternals"),
             "logs_scanned": meta.get("logs_scanned") or [],
             "filters_applied": filters_applied,
         },
@@ -749,6 +752,24 @@ def format_markdown(payload: Dict[str, Any]) -> str:
         )
         if item.get("summary"):
             lines.append(f"   - Summary: {item.get('summary')}")
+        sysint = item.get("sysinternals")
+        if isinstance(sysint, dict) and sysint:
+            if sysint.get("missing_binary_warning"):
+                lines.append(
+                    f"   - Sysinternals: **MISSING BINARY** (`{sysint.get('image_path') or 'unknown'}` in `{sysint.get('entry_location')}`)"
+                )
+            else:
+                parts = []
+                if sysint.get("verified"):
+                    parts.append(f"Verified: {sysint['verified']}")
+                if sysint.get("signer"):
+                    parts.append(f"Signer: {sysint['signer']}")
+                if sysint.get("file_version"):
+                    parts.append(f"v{sysint['file_version']}")
+                if sysint.get("image_path"):
+                    parts.append(f"`{sysint['image_path']}`")
+                if parts:
+                    lines.append(f"   - Sysinternals: {' · '.join(parts)}")
         checks = item.get("what_to_check") or []
         if checks:
             lines.append(f"   - Check: {checks[0]}")

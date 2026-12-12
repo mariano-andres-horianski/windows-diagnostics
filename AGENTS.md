@@ -48,6 +48,12 @@ python collect_events.py --last-minutes 60 --redact --stdout
 python collect_events.py --last-minutes 60 --fail-on critical --stdout
 ```
 
+### 7. Opt-In Sysinternals Enrichment (`--sysinternals`)
+If `autorunsc64.exe` / `sigcheck64.exe` are installed in `tools/sysinternals/` (or `PATH`), enriches failing services and crashing binaries with signature, path, version, and missing-binary status (and auto-includes `Microsoft-Windows-Sysmon/Operational` if installed):
+```powershell
+python collect_events.py --sysinternals --min-severity high --top 10 --stdout
+```
+
 ---
 
 ## Output Modes & Exit Codes
